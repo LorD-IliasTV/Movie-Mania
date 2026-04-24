@@ -1,0 +1,100 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <ng-icon name="heroSparkles"></ng-icon>
+      Your Cinema Universe
+    </div>
+    <h1 class="hero-title">
+      Discover <span class="accent-text">Extraordinary</span><br>Films &amp; Series
+    </h1>
+    <p class="hero-subtitle">Search millions of movies, explore details, save your favorites</p>
+    <div class="hero-search">
+      <ng-icon name="heroMagnifyingGlass" class="search-ico"></ng-icon>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+        placeholder="Search movies, series, actors..."
+        class="hero-input">
+      <button class="hero-btn" (click)="onSearch()">
+        Explore <ng-icon name="heroArrowRight"></ng-icon>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">1M+</span><span class="stat-label">Movies</span></div>
+      <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Series</span></div>
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Discoveries</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Recently Viewed -->
+@if (recentlyViewed().length > 0) {
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <ng-icon name="heroClock"></ng-icon> Recently Viewed
+      </h2>
+    </div>
+    <div class="scroll-row">
+      @for (movie of recentlyViewed(); track movie.id) {
+        <a [routerLink]="['/movie', movie.id]" class="scroll-card">
+          <img [src]="movie.poster !== 'N/A' ? movie.poster : 'assets/no-poster.png'" [alt]="movie.title" loading="lazy">
+          <div class="scroll-card-title">{{ movie.title | truncate:30 }}</div>
+        </a>
+      }
+    </div>
+  </section>
+}
+
+<!-- Trending -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <ng-icon name="heroFire"></ng-icon> Trending Now
+    </h2>
+    <a routerLink="/search" class="see-all">See All <ng-icon name="heroChevronRight"></ng-icon></a>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-grid">
+      @for (n of [1,2,3,4,5,6,7,8]; track n) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  } @else {
+    <div class="movies-grid">
+      @for (movie of trending(); track movie.imdbID) {
+        <a [routerLink]="['/movie', movie.imdbID]" class="movie-card">
+          <div class="card-poster">
+            <img
+              [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-poster.png'"
+              [alt]="movie.Title"
+              loading="lazy">
+            <div class="card-overlay">
+              <span class="rating-badge">
+                <ng-icon name="heroStar"></ng-icon> {{ movie.imdbRating }}
+              </span>
+              <span class="type-badge">{{ movie.Type }}</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">{{ movie.Title | truncate:35 }}</h3>
+            <div class="card-meta">
+              <span>{{ movie.Year }}</span>
+              <span class="dot">·</span>
+              <span>{{ (movie.Genre || '').split(',')[0] }}</span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>

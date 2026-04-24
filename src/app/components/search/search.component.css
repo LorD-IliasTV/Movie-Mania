@@ -1,0 +1,111 @@
+.search-page { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+.page-title {
+  font-family: 'Orbitron', sans-serif; font-size: 1.6rem; color: var(--text);
+  margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;
+}
+.page-title ng-icon { color: var(--accent); }
+.search-header { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.search-box-wrap { position: relative; max-width: 640px; }
+.search-box {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.75rem 1rem;
+  box-shadow: 0 4px 20px var(--shadow); transition: border-color 0.2s;
+}
+.search-box:focus-within { border-color: var(--accent); }
+.search-icon { font-size: 1.1rem; color: var(--text-secondary); flex-shrink: 0; }
+.search-input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 1rem; font-family: inherit; }
+.clear-btn {
+  background: none; border: none; color: var(--text-secondary); cursor: pointer;
+  font-size: 1rem; padding: 0; display: flex; align-items: center; transition: color 0.2s;
+}
+.clear-btn:hover { color: var(--accent); }
+
+.suggestions {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 8px 30px var(--shadow); z-index: 100; overflow: hidden;
+}
+.suggestion-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.65rem 1rem; cursor: pointer; transition: background 0.15s;
+}
+.suggestion-item:hover { background: var(--card-hover); }
+.suggestion-item img { width: 36px; height: 50px; object-fit: cover; border-radius: 4px; }
+.sug-title { font-size: 0.88rem; color: var(--text); font-weight: 500; }
+.sug-meta { font-size: 0.75rem; color: var(--text-secondary); }
+
+.filters { display: flex; align-items: center; gap: 0.5rem; }
+.filter-icon { color: var(--text-secondary); font-size: 1rem; }
+.type-select {
+  padding: 0.5rem 1rem; background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.type-select:focus { outline: none; border-color: var(--accent); }
+
+.history-section { margin-bottom: 2rem; }
+.history-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.history-title {
+  font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;
+  display: flex; align-items: center; gap: 0.35rem;
+}
+.history-title ng-icon { color: var(--accent); }
+.clear-history {
+  background: none; border: 1px solid var(--border); color: var(--text-secondary);
+  border-radius: 6px; padding: 0.2rem 0.65rem; font-size: 0.78rem; cursor: pointer;
+  transition: 0.2s; display: flex; align-items: center; gap: 0.3rem; font-family: inherit;
+}
+.clear-history:hover { border-color: #e11d48; color: #e11d48; }
+.history-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.history-tag {
+  background: var(--card-bg); border: 1px solid var(--border); color: var(--text-secondary);
+  border-radius: 20px; padding: 0.3rem 0.8rem; font-size: 0.8rem; cursor: pointer;
+  transition: 0.2s; font-family: inherit;
+}
+.history-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+.loader-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem; color: var(--text-secondary); }
+.spinner { width: 48px; height: 48px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-box { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem; text-align: center; }
+.error-icon { font-size: 3rem; color: var(--text-secondary); }
+.error-box p { color: var(--text-secondary); }
+
+.results-info { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+.results-info strong, .results-info em { color: var(--accent); font-style: normal; }
+
+.movies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.5rem; }
+.movie-card {
+  text-decoration: none; border-radius: 12px; overflow: hidden;
+  background: var(--card-bg); border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s; animation: fadeIn 0.3s ease both;
+}
+.movie-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px var(--shadow); }
+.card-poster { position: relative; aspect-ratio: 2/3; overflow: hidden; }
+.card-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.movie-card:hover .card-poster img { transform: scale(1.06); }
+.card-overlay {
+  position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  display: flex; align-items: flex-end; padding: 0.6rem; opacity: 0; transition: 0.25s;
+}
+.movie-card:hover .card-overlay { opacity: 1; }
+.type-badge {
+  font-size: 0.7rem; background: var(--accent); color: #fff;
+  padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; text-transform: capitalize;
+}
+.card-info { padding: 0.75rem; }
+.card-title { font-size: 0.83rem; font-weight: 600; color: var(--text); margin-bottom: 0.3rem; }
+.card-year { font-size: 0.75rem; color: var(--text-secondary); }
+
+.pagination { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
+.page-btn {
+  display: flex; align-items: center; gap: 0.35rem;
+  background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
+  padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer;
+  font-family: inherit; font-size: 0.88rem; transition: 0.2s;
+}
+.page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.page-info { font-size: 0.88rem; color: var(--text-secondary); }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }

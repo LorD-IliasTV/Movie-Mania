@@ -1,0 +1,57 @@
+<div class="favorites-page">
+  <div class="page-header">
+    <h1 class="page-title">
+      <ng-icon name="heroHeart"></ng-icon> My Favorites
+    </h1>
+    @if (favService.favorites().length > 0) {
+      <span class="count">{{ favService.favorites().length }} saved</span>
+    }
+  </div>
+
+  @if (favService.favorites().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon-wrap">
+        <ng-icon name="heroHeart" class="empty-icon"></ng-icon>
+      </div>
+      <h2>No favorites yet</h2>
+      <p>Start exploring movies and add them to your collection!</p>
+      <a routerLink="/search" class="explore-btn">
+        <ng-icon name="heroMagnifyingGlass"></ng-icon>
+        Explore Movies
+      </a>
+    </div>
+  } @else {
+    <div class="movies-grid">
+      @for (movie of favService.favorites(); track movie.imdbID) {
+        <div class="movie-card">
+          <a [routerLink]="['/movie', movie.imdbID]" class="card-link">
+            <div class="card-poster">
+              <img
+                [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-poster.png'"
+                [alt]="movie.Title"
+                loading="lazy">
+              <div class="poster-overlay">
+                <ng-icon name="heroEye" class="view-icon"></ng-icon>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">{{ movie.Title | truncate:35 }}</h3>
+              <div class="card-meta">
+                <span class="card-year">{{ movie.Year }}</span>
+                @if (movie.imdbRating !== 'N/A') {
+                  <span class="card-rating">
+                    <ng-icon name="heroStar"></ng-icon> {{ movie.imdbRating }}
+                  </span>
+                }
+              </div>
+              <p class="card-genre">{{ (movie.Genre || '').split(',')[0] }}</p>
+            </div>
+          </a>
+          <button class="remove-btn" (click)="remove(movie.imdbID)" title="Remove from favorites">
+            <ng-icon name="heroXMark"></ng-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

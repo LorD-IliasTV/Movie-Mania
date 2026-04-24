@@ -1,0 +1,173 @@
+<div class="details-page">
+
+  <!-- Back button -->
+  <a routerLink="/search" class="back-btn">
+    <ng-icon name="heroArrowLeft"></ng-icon>
+    Back to Search
+  </a>
+
+  <!-- Loader -->
+  @if (loading()) {
+    <div class="loader-wrap">
+      <div class="spinner"></div>
+      <p>Loading movie...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="error-box">
+      <ng-icon name="heroFilm" class="error-icon"></ng-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (movie(); as m) {
+    <!-- Blurred backdrop -->
+    <div class="details-hero" [style.backgroundImage]="'url(' + m.Poster + ')'">
+      <div class="hero-blur"></div>
+    </div>
+
+    <div class="details-body">
+
+      <!-- Left column: poster + actions -->
+      <div class="poster-col">
+        <img
+          class="main-poster"
+          [src]="m.Poster !== 'N/A' ? m.Poster : 'assets/no-poster.png'"
+          [alt]="m.Title">
+
+        <div class="action-btns">
+          <button class="fav-btn" [class.active]="favorited()" (click)="toggleFavorite()">
+            <ng-icon [name]="favorited() ? 'heroHeart' : 'heroHeart'"></ng-icon>
+            {{ favorited() ? 'Favorited' : 'Add to Favorites' }}
+          </button>
+          <button class="trailer-btn" (click)="openTrailer()">
+            <ng-icon name="heroPlayCircle"></ng-icon>
+            Watch Trailer
+          </button>
+        </div>
+
+        <!-- IMDb rating badge -->
+        @if (m.imdbRating !== 'N/A') {
+          <div class="imdb-badge">
+            <ng-icon name="heroStar"></ng-icon>
+            <span class="imdb-score">{{ m.imdbRating }}</span>
+            <span class="imdb-label">IMDb</span>
+          </div>
+        }
+      </div>
+
+      <!-- Right column: all info -->
+      <div class="info-col">
+
+        <!-- Chips row -->
+        <div class="meta-row">
+          <span class="chip chip-type">{{ m.Type | titlecase }}</span>
+          @if (m.Rated && m.Rated !== 'N/A') {
+            <span class="chip chip-rated">{{ m.Rated }}</span>
+          }
+          <span class="chip chip-year">{{ m.Year }}</span>
+          @if (m.Runtime && m.Runtime !== 'N/A') {
+            <span class="chip chip-runtime">
+              <ng-icon name="heroClock"></ng-icon> {{ m.Runtime }}
+            </span>
+          }
+        </div>
+
+        <h1 class="movie-title">{{ m.Title }}</h1>
+
+        <!-- Genres -->
+        <div class="genres">
+          @for (g of getGenres(); track g) {
+            <span class="genre-tag">{{ g }}</span>
+          }
+        </div>
+
+        <!-- Plot -->
+        <p class="plot">{{ m.Plot }}</p>
+
+        <!-- Info grid -->
+        <div class="info-grid">
+          @if (m.Director && m.Director !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Director</span>
+              <span class="info-value">{{ m.Director }}</span>
+            </div>
+          }
+          @if (m.Writer && m.Writer !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Writer</span>
+              <span class="info-value">{{ m.Writer }}</span>
+            </div>
+          }
+          @if (m.Released && m.Released !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Released</span>
+              <span class="info-value">{{ m.Released }}</span>
+            </div>
+          }
+          @if (m.Country && m.Country !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Country</span>
+              <span class="info-value">{{ m.Country }}</span>
+            </div>
+          }
+          @if (m.Language && m.Language !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Language</span>
+              <span class="info-value">{{ m.Language }}</span>
+            </div>
+          }
+          @if (m.BoxOffice && m.BoxOffice !== 'N/A') {
+            <div class="info-item">
+              <span class="info-label">Box Office</span>
+              <span class="info-value accent">{{ m.BoxOffice }}</span>
+            </div>
+          }
+          @if (m.Awards && m.Awards !== 'N/A') {
+            <div class="info-item full">
+              <span class="info-label">
+                <ng-icon name="heroSparkles"></ng-icon> Awards
+              </span>
+              <span class="info-value">{{ m.Awards }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Cast -->
+        @if (getActors().length > 0) {
+          <div class="cast-section">
+            <h3 class="section-label">
+              <ng-icon name="heroEye"></ng-icon> Cast
+            </h3>
+            <div class="actors">
+              @for (a of getActors(); track a) {
+                <span class="actor-chip">{{ a }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Ratings -->
+        @if (m.Ratings && m.Ratings.length > 0) {
+          <div class="ratings-section">
+            <h3 class="section-label">
+              <ng-icon name="heroStar"></ng-icon> Ratings
+            </h3>
+            <div class="ratings-list">
+              @for (r of m.Ratings; track r.Source) {
+                <div class="rating-card">
+                  <div class="rating-source">{{ r.Source }}</div>
+                  <div class="rating-stars">{{ r.Value | starRating }}</div>
+                  <div class="rating-value">{{ r.Value }}</div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+</div>

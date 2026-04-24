@@ -1,0 +1,157 @@
+<div class="compare-page">
+  <div class="page-header">
+    <h1 class="page-title">
+      <ng-icon name="heroScale"></ng-icon> Compare Movies
+    </h1>
+    <p class="page-sub">Search two movies and compare them side by side</p>
+  </div>
+
+  <div class="compare-grid">
+
+    <!-- ── Movie 1 ── -->
+    <div class="compare-col">
+      <div class="search-row">
+        <div class="input-wrap">
+          <ng-icon name="heroMagnifyingGlass" class="input-icon"></ng-icon>
+          <input type="text" [(ngModel)]="query1" (keyup.enter)="search(1)"
+            placeholder="Search first movie..." class="compare-input">
+        </div>
+        <button class="search-btn" (click)="search(1)">
+          <ng-icon name="heroMagnifyingGlass"></ng-icon>
+        </button>
+      </div>
+
+      @if (loading1()) { <div class="mini-loader"><div class="spinner"></div></div> }
+      @if (error1()) {
+        <div class="compare-error">
+          <ng-icon name="heroFilm"></ng-icon> {{ error1() }}
+        </div>
+      }
+
+      @if (movie1(); as m) {
+        <div class="movie-panel" [class.winner]="isWinner(1)" [class.loser]="isWinner(2)">
+          @if (isWinner(1)) {
+            <div class="winner-badge">
+              <ng-icon name="heroSparkles"></ng-icon> Winner
+            </div>
+          }
+          <img [src]="m.Poster !== 'N/A' ? m.Poster : 'assets/no-poster.png'" [alt]="m.Title" class="panel-poster">
+          <div class="panel-body">
+            <h2 class="panel-title">{{ m.Title }}</h2>
+            <div class="panel-stats">
+              <div class="stat-row">
+                <span><ng-icon name="heroClock"></ng-icon> Year</span>
+                <strong>{{ m.Year }}</strong>
+              </div>
+              <div class="stat-row highlight">
+                <span><ng-icon name="heroStar"></ng-icon> IMDb</span>
+                <strong>{{ m.imdbRating }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Runtime</span>
+                <strong>{{ m.Runtime }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Genre</span>
+                <strong>{{ (m.Genre || '').split(',')[0] }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Director</span>
+                <strong>{{ m.Director }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Stars</span>
+                <strong class="stars">{{ m.imdbRating | starRating }}</strong>
+              </div>
+              @if (m.BoxOffice && m.BoxOffice !== 'N/A') {
+                <div class="stat-row">
+                  <span>Box Office</span>
+                  <strong class="accent">{{ m.BoxOffice }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- ── VS divider ── -->
+    <div class="vs-col">
+      <div class="vs-circle">VS</div>
+      @if (isTie()) {
+        <div class="verdict tie">
+          <ng-icon name="heroScale"></ng-icon>
+          <span>Tie!</span>
+        </div>
+      }
+    </div>
+
+    <!-- ── Movie 2 ── -->
+    <div class="compare-col">
+      <div class="search-row">
+        <div class="input-wrap">
+          <ng-icon name="heroMagnifyingGlass" class="input-icon"></ng-icon>
+          <input type="text" [(ngModel)]="query2" (keyup.enter)="search(2)"
+            placeholder="Search second movie..." class="compare-input">
+        </div>
+        <button class="search-btn" (click)="search(2)">
+          <ng-icon name="heroMagnifyingGlass"></ng-icon>
+        </button>
+      </div>
+
+      @if (loading2()) { <div class="mini-loader"><div class="spinner"></div></div> }
+      @if (error2()) {
+        <div class="compare-error">
+          <ng-icon name="heroFilm"></ng-icon> {{ error2() }}
+        </div>
+      }
+
+      @if (movie2(); as m) {
+        <div class="movie-panel" [class.winner]="isWinner(2)" [class.loser]="isWinner(1)">
+          @if (isWinner(2)) {
+            <div class="winner-badge">
+              <ng-icon name="heroSparkles"></ng-icon> Winner
+            </div>
+          }
+          <img [src]="m.Poster !== 'N/A' ? m.Poster : 'assets/no-poster.png'" [alt]="m.Title" class="panel-poster">
+          <div class="panel-body">
+            <h2 class="panel-title">{{ m.Title }}</h2>
+            <div class="panel-stats">
+              <div class="stat-row">
+                <span><ng-icon name="heroClock"></ng-icon> Year</span>
+                <strong>{{ m.Year }}</strong>
+              </div>
+              <div class="stat-row highlight">
+                <span><ng-icon name="heroStar"></ng-icon> IMDb</span>
+                <strong>{{ m.imdbRating }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Runtime</span>
+                <strong>{{ m.Runtime }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Genre</span>
+                <strong>{{ (m.Genre || '').split(',')[0] }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Director</span>
+                <strong>{{ m.Director }}</strong>
+              </div>
+              <div class="stat-row">
+                <span>Stars</span>
+                <strong class="stars">{{ m.imdbRating | starRating }}</strong>
+              </div>
+              @if (m.BoxOffice && m.BoxOffice !== 'N/A') {
+                <div class="stat-row">
+                  <span>Box Office</span>
+                  <strong class="accent">{{ m.BoxOffice }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</div>

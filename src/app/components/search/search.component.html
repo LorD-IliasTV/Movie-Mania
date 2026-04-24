@@ -1,0 +1,116 @@
+<div class="search-page">
+  <div class="search-header">
+    <h1 class="page-title">
+      <ng-icon name="heroMagnifyingGlass"></ng-icon> Search Movies
+    </h1>
+
+    <div class="search-box-wrap">
+      <div class="search-box">
+        <ng-icon name="heroMagnifyingGlass" class="search-icon"></ng-icon>
+        <input
+          type="text"
+          [(ngModel)]="query"
+          (input)="onInput()"
+          (focus)="showSuggestions.set(true)"
+          (blur)="showSuggestions.set(false)"
+          placeholder="Search movies, series..."
+          class="search-input"
+          autocomplete="off">
+        @if (query) {
+          <button class="clear-btn" (click)="query=''; results.set([]); error.set('')">
+            <ng-icon name="heroXMark"></ng-icon>
+          </button>
+        }
+      </div>
+
+      @if (showSuggestions() && suggestions().length > 0) {
+        <div class="suggestions">
+          @for (s of suggestions(); track s.imdbID) {
+            <div class="suggestion-item" (mousedown)="selectSuggestion(s.Title)">
+              <img [src]="s.Poster !== 'N/A' ? s.Poster : 'assets/no-poster.png'" [alt]="s.Title">
+              <div>
+                <div class="sug-title">{{ s.Title }}</div>
+                <div class="sug-meta">{{ s.Year }} · {{ s.Type }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="filters">
+      <ng-icon name="heroChevronDown" class="filter-icon"></ng-icon>
+      <select [(ngModel)]="selectedType" (change)="onTypeChange()" class="type-select">
+        <option value="">All Types</option>
+        <option value="movie">Movies</option>
+        <option value="series">Series</option>
+        <option value="episode">Episodes</option>
+      </select>
+    </div>
+  </div>
+
+  @if (!query && searchHistory().length > 0) {
+    <div class="history-section">
+      <div class="history-header">
+        <span class="history-title">
+          <ng-icon name="heroClock"></ng-icon> Recent Searches
+        </span>
+        <button class="clear-history" (click)="clearHistory()">
+          <ng-icon name="heroTrash"></ng-icon> Clear
+        </button>
+      </div>
+      <div class="history-tags">
+        @for (h of searchHistory(); track h) {
+          <button class="history-tag" (click)="applyHistory(h)">{{ h }}</button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loader-wrap">
+      <div class="spinner"></div>
+      <p>Searching the universe...</p>
+    </div>
+  }
+
+  @if (error() && !loading()) {
+    <div class="error-box">
+      <ng-icon name="heroFilm" class="error-icon"></ng-icon>
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && results().length > 0) {
+    <div class="results-info">
+      Found <strong>{{ totalResults() }}</strong> results for "<em>{{ query }}</em>"
+      — Page {{ currentPage() }} of {{ totalPages }}
+    </div>
+    <div class="movies-grid">
+      @for (movie of results(); track movie.imdbID) {
+        <a [routerLink]="['/movie', movie.imdbID]" class="movie-card">
+          <div class="card-poster">
+            <img [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/no-poster.png'" [alt]="movie.Title" loading="lazy">
+            <div class="card-overlay">
+              <span class="type-badge">{{ movie.Type }}</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <h3 class="card-title">{{ movie.Title | truncate:40 }}</h3>
+            <span class="card-year">{{ movie.Year }}</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="pagination">
+      <button class="page-btn" (click)="prevPage()" [disabled]="currentPage() === 1">
+        <ng-icon name="heroChevronLeft"></ng-icon> Prev
+      </button>
+      <span class="page-info">{{ currentPage() }} / {{ totalPages }}</span>
+      <button class="page-btn" (click)="nextPage()" [disabled]="currentPage() >= totalPages">
+        Next <ng-icon name="heroChevronRight"></ng-icon>
+      </button>
+    </div>
+  }
+</div>

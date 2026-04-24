@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/" class="brand-link">
+      <ng-icon name="heroFilm" class="brand-icon-svg"></ng-icon>
+      <span class="brand-name">Movie Mania</span>
+    </a>
+  </div>
+
+  <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Menu">
+    <ng-icon [name]="menuOpen ? 'heroXMark' : 'heroBars3'"></ng-icon>
+  </button>
+
+  <div class="nav-links" [class.open]="menuOpen">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">
+      <ng-icon name="heroHome"></ng-icon> Home
+    </a>
+    <a routerLink="/search" routerLinkActive="active" (click)="menuOpen=false">
+      <ng-icon name="heroMagnifyingGlass"></ng-icon> Search
+    </a>
+    <a routerLink="/favorites" routerLinkActive="active" (click)="menuOpen=false">
+      <ng-icon name="heroHeart"></ng-icon> Favorites
+    </a>
+    <a routerLink="/compare" routerLinkActive="active" (click)="menuOpen=false">
+      <ng-icon name="heroScale"></ng-icon> Compare
+    </a>
+  </div>
+
+  <div class="theme-switcher">
+    <span class="theme-label">Theme</span>
+    <div class="theme-options">
+      @for (t of themes; track t.value) {
+        <button
+          class="theme-btn"
+          [class.active]="themeService.currentTheme() === t.value"
+          [title]="t.label"
+          (click)="setTheme(t.value)">
+          {{ t.icon }}
+        </button>
+      }
+    </div>
+  </div>
+</nav>
